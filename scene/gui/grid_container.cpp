@@ -272,7 +272,7 @@ void GridContainer::_bind_methods() {
 	BIND_THEME_ITEM(Theme::DATA_TYPE_CONSTANT, GridContainer, v_separation);
 }
 
-Size2 GridContainer::get_minimum_size() const {
+Size2 GridContainer::_get_minimum_size(bool p_use_desired_sizes) const {
 	RBMap<int, int> col_minw;
 	RBMap<int, int> row_minh;
 
@@ -319,4 +319,12 @@ Size2 GridContainer::get_minimum_size() const {
 	ms.width += theme_cache.h_separation * max_col;
 
 	return ms;
+}
+
+Size2 GridContainer::get_minimum_size() const {
+	return _get_minimum_size(false);
+}
+
+Size2 GridContainer::get_desired_size() const {
+	return _get_minimum_size(true);
 }

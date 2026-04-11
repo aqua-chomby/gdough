@@ -116,6 +116,8 @@ private:
 	bool focus_border_is_drawn = false;
 	bool child_has_focus();
 
+	Size2 _get_minimum_size(bool p_use_desired_sizes) const;
+
 protected:
 	Size2 get_minimum_size() const override;
 

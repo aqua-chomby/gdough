@@ -265,7 +265,7 @@ void FlowContainer::_resort() {
 	cached_line_max_child_count = lines_data.size() > 0 ? lines_data[0].child_count : 0;
 }
 
-Size2 FlowContainer::get_minimum_size() const {
+Size2 FlowContainer::_get_minimum_size(bool p_use_desired_sizes) const {
 	Size2i minimum;
 
 	for (int i = 0; i < get_child_count(); i++) {
@@ -287,6 +287,14 @@ Size2 FlowContainer::get_minimum_size() const {
 	}
 
 	return minimum;
+}
+
+Size2 FlowContainer::get_minimum_size() const {
+	return _get_minimum_size(false);
+}
+
+Size2 FlowContainer::get_desired_size() const {
+	return _get_minimum_size(true);
 }
 
 Vector<int> FlowContainer::get_allowed_size_flags_horizontal() const {

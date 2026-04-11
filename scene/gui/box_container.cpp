@@ -236,7 +236,7 @@ void BoxContainer::_resort() {
 	}
 }
 
-Size2 BoxContainer::get_minimum_size() const {
+Size2 BoxContainer::_get_minimum_size(bool p_use_desired_sizes) const {
 	/* Calculate MINIMUM SIZE */
 
 	Size2i minimum;
@@ -272,6 +272,14 @@ Size2 BoxContainer::get_minimum_size() const {
 	}
 
 	return minimum;
+}
+
+Size2 BoxContainer::get_minimum_size() const {
+	return _get_minimum_size(false);
+}
+
+Size2 BoxContainer::get_desired_size() const {
+	return _get_minimum_size(true);
 }
 
 void BoxContainer::_notification(int p_what) {

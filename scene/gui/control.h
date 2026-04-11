@@ -246,6 +246,14 @@ private:
 		bool updating_last_minimum_size = false;
 		bool block_minimum_size_adjust = false;
 
+		mutable Size2 desired_size_cache;
+		mutable bool desired_size_valid = false;
+
+		Size2 last_desired_size;
+		bool updating_last_desired_size = false;
+
+		bool expanded_by_desired_size = false;
+
 		bool layout_pending = false;
 
 		bool size_warning = true;
@@ -356,6 +364,9 @@ private:
 
 	void _update_minimum_size_cache() const;
 	void _update_minimum_size();
+	void _update_desired_size_cache() const;
+	void _update_desired_size();
+	void _grow_to_desired_size();
 	void _size_changed();
 
 	void _top_level_changed() override {} // Controls don't need to do anything, only other CanvasItems.
@@ -578,6 +589,9 @@ public:
 	Vector2 get_combined_pivot_offset() const;
 
 	void update_minimum_size();
+	void update_desired_size();
+
+	void grow_to_desired_size();
 
 	void set_block_minimum_size_adjust(bool p_block);
 

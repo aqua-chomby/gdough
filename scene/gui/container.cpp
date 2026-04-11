@@ -39,6 +39,11 @@ void Container::_child_minsize_changed() {
 	queue_sort();
 }
 
+void Container::_child_desired_size_changed() {
+	update_desired_size();
+	queue_sort();
+}
+
 void Container::add_child_notify(Node *p_child) {
 	Control::add_child_notify(p_child);
 

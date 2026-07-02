@@ -1,9 +1,9 @@
-short_name = "godot"
-name = "Godot Engine"
-major = 4
-minor = 7
+short_name = "gdough"
+name = "Green Dough"
+major = 1
+minor = 0
 patch = 0
-status = "stable"
+status = "alpha"
 module_config = ""
-website = "https://godotengine.org"
-docs = "4.7"
+website = ""
+docs = ""
